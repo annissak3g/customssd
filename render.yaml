@@ -11,6 +11,11 @@ services:
     startCommand: npm start
     # Note: set secrets/env vars in the Render dashboard (MONGODB_URI)
     envVars:
+      - key: MONGO_URI
+        value: ""
       - key: MONGODB_URI
-        # leave value empty here; configure in Render's dashboard or via CLI
+        value: ""
+      - key: FRONTEND_URL
+        value: ""
+      - key: JWT_SECRET
         value: ""

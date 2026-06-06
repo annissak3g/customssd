@@ -116,7 +116,33 @@ Your site will then be live at:
 - `https://playbeat.digital`
 - `https://www.playbeat.digital`
 - `https://playbeat.digital/admin` ← admin panel
+## Render (backend) — quick guide
 
+1. Go to https://render.com and create an account (or sign in).
+2. Click **New → Web Service** and connect your GitHub account.
+3. Select the `playbeatdigital-tech/playbeat` repository and branch `main`.
+4. Use these defaults:
+
+```
+Build Command: npm install
+Start Command: npm start
+Environment: Node
+Region: (pick nearest)
+```
+
+5. Add these environment variables in Render's dashboard (Values should be set in the Render UI, not in the repo):
+
+- `MONGO_URI` or `MONGODB_URI`: mongodb+srv://<DB_USER>:<DB_PASS>@<CLUSTER>.mongodb.net/<DB_NAME>?retryWrites=true&w=majority
+- `FRONTEND_URL`: https://<your-vercel-domain>.vercel.app
+- `JWT_SECRET`: a secure random string
+
+6. Deploy and note the service URL (e.g. `https://playbeat-backend.onrender.com`).
+
+7. After Render finishes, verify the root endpoint responds:
+
+```
+node scripts/healthcheck.js https://<your-render-backend>/
+```
 ---
 
 ## Step 7 — Every time you update files
