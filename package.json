@@ -8,7 +8,7 @@
         "dev": "nodemon server.js"
     },
     "engines": {
-        "node": "16.x || 18.x"
+        "node": ">=16"
     },
     "dependencies": {
         "cors": "^2.8.5",
@@ -17,4 +17,5 @@
         "helmet": "^6.0.0",
         "mongoose": "^7.0.0"
     }
+}
 }
